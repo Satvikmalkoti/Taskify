@@ -48,9 +48,13 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Create `frontend/.env`:
 
-> The frontend currently uses the deployed Render API URL. To use your local backend, replace the API URLs in `frontend/src` with `http://localhost:4000`.
+```env
+VITE_API_URL=https://taskify-dp4a.onrender.com
+```
+
+Open `http://localhost:5173`.
 
 ## Available Scripts
 

@@ -7,9 +7,8 @@ import {
   MESSAGE_SUCCESS,
 } from "../assets/dummy";
 import axios from "axios";
+import { apiUrl } from "../config/api";
 
-const API_URL = "https://personal-task-tracker-app-backend.onrender.com";
-// const API_URL = "http://localhost:4000";
 const INITIAL_FORM = { name: "", email: "", password: "" };
 
 const Signup = ({ onSwitchMode }) => {
@@ -24,10 +23,7 @@ const Signup = ({ onSwitchMode }) => {
     setMessage({ text: "", type: "" });
 
     try {
-      const { data } = await axios.post(
-        `${API_URL}/api/user/register`,
-        formData,
-      );
+      const { data } = await axios.post(apiUrl("/api/user/register"), formData);
       console.log("Signup Successfull", data);
       setMessage({
         text: "Registration successful! You can now Login.",

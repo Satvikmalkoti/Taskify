@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import PendingPage from "./pages/PendingPage";
 import CompletePage from "./pages/CompletePage";
 import Profile from "./components/Profile";
+import { apiUrl } from "./config/api";
 
 const App = () => {
   const navigate = useNavigate();
@@ -28,14 +29,11 @@ const App = () => {
     // Validate token with backend
     (async () => {
       try {
-        const res = await fetch(
-          "https://personal-task-tracker-app-backend.onrender.com/api/user/me",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
+        const res = await fetch(apiUrl("/api/user/me"), {
+          headers: {
+            Authorization: `Bearer ${token}`,
           },
-        );
+        });
 
         if (!res.ok) throw new Error("Token expired");
 

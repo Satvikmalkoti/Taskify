@@ -9,10 +9,7 @@ import { Calendar, CheckCircle2, Clock, MoreVerticalIcon } from "lucide-react";
 import axios from "axios";
 import { format, isToday } from "date-fns";
 import TaskModal from "./TaskModal";
-
-// const API_BASE = "http://localhost:4000/api/tasks";
-const API_BASE =
-  "https://personal-task-tracker-app-backend.onrender.com/api/tasks";
+import { apiUrl } from "../config/api";
 
 const TaskItem = ({
   task,
@@ -59,7 +56,7 @@ const TaskItem = ({
     const newStatus = isCompleted ? "No" : "Yes";
     try {
       await axios.put(
-        `${API_BASE}/${task._id}/tm`,
+        apiUrl(`/api/tasks/${task._id}/tm`),
         { completed: newStatus },
         { headers: getAuthHeaders() },
       );
@@ -79,7 +76,7 @@ const TaskItem = ({
 
   const handleDelete = async () => {
     try {
-      await axios.delete(`${API_BASE}/${task._id}/tm`, {
+      await axios.delete(apiUrl(`/api/tasks/${task._id}/tm`), {
         headers: getAuthHeaders(),
       });
       onRefresh?.();
@@ -100,7 +97,7 @@ const TaskItem = ({
         updatedTask,
       );
 
-      await axios.put(`${API_BASE}/${task._id}/tm`, payload, {
+      await axios.put(apiUrl(`/api/tasks/${task._id}/tm`), payload, {
         headers: getAuthHeaders(),
       });
       setShowEditModel(false);

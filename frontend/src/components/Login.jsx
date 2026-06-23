@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import { BUTTONCLASSES, INPUTWRAPPER } from "../assets/dummy";
 import axios from "axios";
+import { apiUrl } from "../config/api";
 
 const INITIAL_FORM = { email: "", password: "" };
 
@@ -14,16 +15,13 @@ const Login = ({ onSubmit, onSwitchMode }) => {
   const [formData, setFormData] = useState(INITIAL_FORM);
 
   const navigate = useNavigate();
-  const url = "https://personal-task-tracker-app-backend.onrender.com/";
-  // const url = "http://localhost:4000/";
-
   useEffect(() => {
     const token = localStorage.getItem("token");
     const userId = localStorage.getItem("userId");
     if (token) {
       (async () => {
         try {
-          const { data } = await axios.get(`${url}api/user/me`, {
+          const { data } = await axios.get(apiUrl("/api/user/me"), {
             headers: { Authorization: `Bearer ${token}` },
           });
           if (data.success) {
@@ -49,13 +47,13 @@ const Login = ({ onSubmit, onSwitchMode }) => {
     setLoading(true);
 
     try {
-      const { data } = await axios.post(`${url}api/user/login`, formData);
+      const { data } = await axios.post(apiUrl("/api/user/login"), formData);
       if (!data.token) throw new Error(data.message || "Login Failed");
 
       localStorage.setItem("token", data.token);
       localStorage.setItem("userId", data.user.id);
       toast.success("Login successful! redirecting...");
-      setTimeout(() => navigate("/"), 1000);
+      onSubmit?.({ token: data.token, ...data.user });
     } catch (err) {
       const msg = err.response?.data?.message || err.message;
       toast.error(msg);

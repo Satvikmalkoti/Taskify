@@ -13,9 +13,7 @@ import {
   Save,
   X,
 } from "lucide-react";
-
-// const API_BASE = "http://localhost:4000/api/tasks";
-const API_BASE = "https://personal-task-tracker-app-backend.onrender.com/api/tasks";
+import { apiUrl } from "../config/api";
 
 const TaskModal = ({ isOpen, onClose, taskToEdit, onSave, onLogout }) => {
   const [taskData, setTaskData] = useState(DEFAULT_TASK);
@@ -72,7 +70,9 @@ const TaskModal = ({ isOpen, onClose, taskToEdit, onSave, onLogout }) => {
 
       try {
         const isEdit = Boolean(taskData.id);
-        const url = isEdit ? `${API_BASE}/${taskData.id}/tm` : `${API_BASE}/tm`;
+        const url = isEdit
+          ? apiUrl(`/api/tasks/${taskData.id}/tm`)
+          : apiUrl("/api/tasks/tm");
         const resp = await fetch(url, {
           method: isEdit ? "PUT" : "POST",
           headers: getHeaders(),
