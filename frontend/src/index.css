@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-basedark: #1f2933;
+  --color-one: #9bb9ad;
+  --color-two: #2f3e46;
+  --color-maintxt: #f1f5f2;
+}
+
+html {
+  background: #1f2933;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  color: #f1f5f2;
+  font-family: "Fredoka", system-ui, sans-serif;
+  background: #1f2933;
+  background-attachment: fixed;
+}
+
+.font-montserrat {
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+
+::selection {
+  color: #1f2933;
+  background: #b8d8cc;
+}
+
+.app-surface {
+  position: relative;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #f1f5f2 !important;
+  caret-color: #f1f5f2 !important;
+  background-color: transparent !important;
+  box-shadow: 0 0 0 1000px transparent inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+@keyframes dropdown {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-dropdown {
+  animation: dropdown 300ms ease-in-out forwards;
+}
+
+@tailwind utilities;
